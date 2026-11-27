@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerar hash da senha — InventaTI</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #0d1a1f; color: #e7f0ec; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 20px; }
+  main { background: #13252b; padding: 28px; border-radius: 14px; max-width: 520px; width: 100%; }
+  h1 { margin: 0 0 6px; font-size: 20px; } p { color: #a9bdb5; font-size: 14px; }
+  input, textarea { width: 100%; box-sizing: border-box; padding: 11px; border-radius: 8px; border: 1px solid #2b444c; background: #0d1a1f; color: #fff; font-size: 15px; margin-top: 6px; }
+  textarea { font-family: ui-monospace, monospace; font-size: 13px; height: 70px; resize: none; }
+  button { margin-top: 14px; padding: 11px 16px; border: 0; border-radius: 8px; background: #84cc16; color: #0d1a1f; font-weight: 700; cursor: pointer; }
+  label { display: block; margin-top: 16px; font-size: 14px; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Gerar hash da nova senha</h1>
+  <p>Funciona offline: a senha não sai deste computador. Cole o resultado na propriedade <b>HASH_SENHA</b> do Apps Script.</p>
+  <label>Nova senha<input type="password" id="senha" autocomplete="new-password"></label>
+  <button id="gerar">Gerar hash</button>
+  <label>Hash SHA-256<textarea id="saida" readonly></textarea></label>
+  <button id="copiar">Copiar hash</button>
+</main>
+<script>
+  async function sha256(t) {
+    const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+    return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  document.getElementById('gerar').onclick = async () => {
+    const s = document.getElementById('senha').value.trim();
+    if (s.length < 10) { alert('Use pelo menos 10 caracteres, misturando letras, números e símbolos.'); return; }
+    document.getElementById('saida').value = await sha256(s);
+  };
+  document.getElementById('copiar').onclick = () => navigator.clipboard.writeText(document.getElementById('saida').value);
+</script>
+</body>
+</html>

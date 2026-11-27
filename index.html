@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>InventaTI | Gestão de Ativos Hospitalares</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=30">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+
+<!-- ÍCONES (SVG) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <symbol id="i-painel" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+        <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+        <symbol id="i-historico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></symbol>
+        <symbol id="i-sync" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/></symbol>
+        <symbol id="i-sair" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></symbol>
+        <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-trocar" viewBox="0 0 24 24"><path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/></symbol>
+        <symbol id="i-imprimir" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><rect x="6" y="14" width="12" height="8" rx="1"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></symbol>
+        <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+        <symbol id="i-predio" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol>
+        <symbol id="i-local" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+        <symbol id="i-editar" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+        <symbol id="i-lixeira" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></symbol>
+        <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+        <symbol id="i-ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="i-olho" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+        <symbol id="i-olho-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 3.9"/><path d="M6.6 6.6C3.9 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+        <symbol id="i-usuario" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+        <symbol id="i-seta" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+        <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+        <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7" cy="7" r="1.5"/></symbol>
+        <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+        <symbol id="i-office" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+    </defs>
+</svg>
+
+<!-- TELA DE LOGIN -->
+<div id="tela-login" class="tela-login">
+    <div class="login-card">
+        <div class="login-marca">
+            <img src="assets/logo.png" alt="" class="login-logo" width="112" height="112">
+            <h1>InventaTI</h1>
+            <p>Gestão de ativos e equipamentos hospitalares</p>
+            <span class="selo-restrito"><svg class="ic"><use href="#i-escudo"/></svg> Acesso restrito</span>
+        </div>
+        <form id="form-login" class="login-form" novalidate>
+            <div class="login-form-topo">
+                <h2>Entrar</h2>
+                <p>Use o seu nome e a senha da equipe.</p>
+            </div>
+            <div id="aviso-demo" class="aviso-demo" hidden>
+                <svg class="ic"><use href="#i-alerta"/></svg>
+                <span><strong>Modo demonstração.</strong> Sem conexão com a planilha: os dados são fictícios. Digite qualquer nome e qualquer senha.</span>
+            </div>
+            <label class="campo">
+                <span>Seu nome</span>
+                <input type="text" id="login-nome" placeholder="Nome e sobrenome" autocomplete="username" required>
+            </label>
+            <label class="campo">
+                <span>Senha</span>
+                <span class="campo-senha">
+                    <input type="password" id="login-senha" placeholder="Digite a senha" autocomplete="current-password" required>
+                    <button type="button" id="btn-ver-senha" class="btn-icone" aria-label="Mostrar senha">
+                        <svg class="ic"><use href="#i-olho"/></svg>
+                    </button>
+                </span>
+            </label>
+            <p id="login-erro" class="login-erro" role="alert" hidden></p>
+            <label class="lembrar">
+                <input type="checkbox" id="login-lembrar" checked> Manter conectado neste computador
+            </label>
+            <button type="submit" id="btn-entrar" class="btn btn-primario btn-grande">Entrar no sistema</button>
+        </form>
+    </div>
+</div>
+
+<div class="sombra-menu" id="sombra-menu"></div>
+
+<div class="app">
+    <!-- BARRA LATERAL -->
+    <aside class="lateral" id="lateral">
+        <div class="marca">
+            <img src="assets/logo.png" alt="" width="40" height="40">
+            <div>
+                <strong>InventaTI</strong>
+                <span>Gestão hospitalar</span>
+            </div>
+        </div>
+        <nav class="nav" aria-label="Seções">
+            <button class="nav-item ativo" data-aba="painel"><svg class="ic"><use href="#i-painel"/></svg> Painel</button>
+            <button class="nav-item" data-aba="maquinas"><svg class="ic"><use href="#i-monitor"/></svg> Máquinas</button>
+            <button class="nav-item" data-aba="historico"><svg class="ic"><use href="#i-historico"/></svg> Histórico</button>
+        </nav>
+        <div class="lateral-rodape">
+            <div class="usuario-atual">
+                <span class="avatar" id="avatar-usuario">?</span>
+                <div>
+                    <strong id="nome-usuario">—</strong>
+                    <span id="status-sync">Sem sincronizar</span>
+                </div>
+            </div>
+            <button class="btn btn-lateral" id="btn-sincronizar"><svg class="ic"><use href="#i-sync"/></svg> Sincronizar</button>
+            <button class="btn btn-lateral btn-sair" id="btn-sair"><svg class="ic"><use href="#i-sair"/></svg> Sair</button>
+        </div>
+    </aside>
+
+    <!-- CONTEÚDO -->
+    <main class="conteudo">
+        <header class="topo">
+            <div class="topo-titulo">
+                <button class="btn-icone btn-menu" id="btn-menu" aria-label="Abrir menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+                <div>
+                    <h1 id="titulo-pagina">Painel operacional</h1>
+                    <p id="subtitulo-pagina">Visão geral do inventário</p>
+                </div>
+            </div>
+            <div class="topo-acoes">
+                <button class="btn btn-primario" id="btn-nova"><svg class="ic"><use href="#i-mais"/></svg> Nova máquina</button>
+                <button class="btn btn-azul" id="btn-substituir"><svg class="ic"><use href="#i-trocar"/></svg> Substituir</button>
+                <button class="btn btn-claro" id="btn-imprimir"><svg class="ic"><use href="#i-imprimir"/></svg> PDF</button>
+            </div>
+        </header>
+
+        <div id="faixa-demo" class="faixa-demo" hidden>
+            <svg class="ic"><use href="#i-alerta"/></svg> Modo demonstração: dados fictícios, nada é gravado na planilha.
+        </div>
+
+        <!-- ABA: PAINEL -->
+        <section id="aba-painel" class="aba ativa">
+            <div class="kpis">
+                <article class="kpi">
+                    <span class="kpi-icone verde"><svg class="ic"><use href="#i-monitor"/></svg></span>
+                    <div><p>Equipamentos</p><strong id="kpi-maquinas">0</strong></div>
+                </article>
+                <article class="kpi">
+                    <span class="kpi-icone roxo"><svg class="ic"><use href="#i-local"/></svg></span>
+                    <div><p>Locais</p><strong id="kpi-locais">0</strong></div>
+                </article>
+                <article class="kpi">
+                    <span class="kpi-icone azul"><svg class="ic"><use href="#i-predio"/></svg></span>
+                    <div><p>Andares</p><strong id="kpi-andares">0</strong></div>
+                </article>
+                <article class="kpi">
+                    <span class="kpi-icone ambar"><svg class="ic"><use href="#i-office"/></svg></span>
+                    <div><p>Com Office</p><strong id="kpi-office">0%</strong></div>
+                </article>
+            </div>
+            <div class="graficos">
+                <article class="cartao grafico grafico-largo">
+                    <h3><svg class="ic"><use href="#i-predio"/></svg> Equipamentos por andar</h3>
+                    <div class="area-grafico"><canvas id="grafico-andares" aria-label="Equipamentos por andar" role="img"></canvas></div>
+                </article>
+                <article class="cartao grafico">
+                    <h3><svg class="ic"><use href="#i-tag"/></svg> Fabricantes</h3>
+                    <div class="area-grafico"><canvas id="grafico-fabricantes" aria-label="Fabricantes" role="img"></canvas></div>
+                </article>
+                <article class="cartao grafico">
+                    <h3><svg class="ic"><use href="#i-office"/></svg> Pacote Office</h3>
+                    <div class="area-grafico"><canvas id="grafico-office" aria-label="Pacote Office" role="img"></canvas></div>
+                </article>
+                <article class="cartao grafico grafico-largo">
+                    <div class="grafico-topo">
+                        <h3><svg class="ic"><use href="#i-local"/></svg> Office por local</h3>
+                        <select id="filtro-office" class="select-pequeno" aria-label="Filtro do gráfico">
+                            <option value="top10">Top 10</option>
+                            <option value="todos">Todos</option>
+                        </select>
+                    </div>
+                    <div class="area-grafico"><canvas id="grafico-office-locais" aria-label="Office por local" role="img"></canvas></div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ABA: MÁQUINAS -->
+        <section id="aba-maquinas" class="aba">
+            <div class="cartao filtros">
+                <label class="busca">
+                    <svg class="ic"><use href="#i-busca"/></svg>
+                    <input type="search" id="busca-maquina" placeholder="Buscar por hostname, patrimônio, série, IP, local ou coordenador" aria-label="Buscar máquinas">
+                </label>
+                <select id="filtro-andar" aria-label="Filtrar por andar"><option value="todos">Todos os andares</option></select>
+                <select id="filtro-local" aria-label="Filtrar por local"><option value="todos">Todos os locais</option></select>
+            </div>
+            <p class="resultado-busca" id="resultado-busca"></p>
+            <div id="lista-andares"></div>
+        </section>
+
+        <!-- ABA: HISTÓRICO -->
+        <section id="aba-historico" class="aba">
+            <div class="cartao">
+                <div class="cartao-topo">
+                    <div>
+                        <h3>Registro de alterações</h3>
+                        <p class="nota">Ações feitas neste navegador. As alterações também são enviadas para a planilha.</p>
+                    </div>
+                    <button id="btn-limpar-historico" class="btn btn-perigo-leve" hidden><svg class="ic"><use href="#i-lixeira"/></svg> Limpar histórico</button>
+                </div>
+                <div class="tabela-rolagem">
+                    <table class="tabela">
+                        <thead><tr><th>Data e hora</th><th>Usuário</th><th>Ação</th><th>Detalhes</th></tr></thead>
+                        <tbody id="lista-historico"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- MODAL: NOVA MÁQUINA -->
+<div class="modal" id="modal-nova" role="dialog" aria-modal="true" aria-labelledby="titulo-nova" hidden>
+    <div class="modal-caixa">
+        <div class="modal-topo">
+            <h3 id="titulo-nova"><svg class="ic"><use href="#i-mais"/></svg> Nova máquina</h3>
+            <button class="btn-icone" data-fechar aria-label="Fechar"><svg class="ic"><use href="#i-fechar"/></svg></button>
+        </div>
+        <form id="form-nova">
+            <div class="grade-form">
+                <label class="campo"><span>Hostname *</span><input id="nova-hostname" required placeholder="Ex.: UTI-PC-02"></label>
+                <label class="campo"><span>Patrimônio</span><input id="nova-patrimonio" placeholder="Deixe vazio se não houver"></label>
+                <label class="campo"><span>Nº de série *</span><input id="nova-serie" required placeholder="Ex.: 1UT23..."></label>
+                <label class="campo"><span>Andar *</span><input id="nova-andar" required list="sugestoes-andares" placeholder="Ex.: 4º Andar"></label>
+                <label class="campo"><span>Local / sala *</span><input id="nova-local" required list="sugestoes-locais" placeholder="Ex.: Ala A"></label>
+                <label class="campo"><span>IP *</span><input id="nova-ip" required placeholder="Ex.: 192.168.0.10" inputmode="decimal"></label>
+                <label class="campo"><span>Coordenador(a) *</span><input id="nova-coordenador" required placeholder="Nome do responsável"></label>
+                <label class="campo"><span>Pacote Office</span><select id="nova-office"><option>Não</option><option>Sim</option></select></label>
+                <label class="campo"><span>Agente Itom</span><select id="nova-itom"><option>Não</option><option>Sim</option></select></label>
+            </div>
+            <div class="modal-rodape">
+                <button type="button" class="btn btn-claro" data-fechar>Cancelar</button>
+                <button type="submit" class="btn btn-primario"><svg class="ic"><use href="#i-ok"/></svg> Salvar máquina</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL: SUBSTITUIR -->
+<div class="modal" id="modal-substituir" role="dialog" aria-modal="true" aria-labelledby="titulo-substituir" hidden>
+    <div class="modal-caixa">
+        <div class="modal-topo">
+            <h3 id="titulo-substituir"><svg class="ic"><use href="#i-trocar"/></svg> Substituir equipamento</h3>
+            <button class="btn-icone" data-fechar aria-label="Fechar"><svg class="ic"><use href="#i-fechar"/></svg></button>
+        </div>
+        <label class="campo">
+            <span>1. Busque a máquina que será substituída</span>
+            <span class="busca-auto">
+                <input type="search" id="busca-substituir" placeholder="Hostname, patrimônio, série ou IP" autocomplete="off">
+                <span id="sugestoes-substituir" class="sugestoes" role="listbox"></span>
+            </span>
+        </label>
+        <form id="form-substituir" hidden>
+            <p class="selecionada">Selecionada: <strong id="maquina-selecionada">—</strong></p>
+            <p class="nota"><svg class="ic"><use href="#i-alerta"/></svg> O andar, o local e o coordenador serão mantidos.</p>
+            <div class="grade-form">
+                <label class="campo"><span>2. Novo hostname *</span><input id="sub-hostname" required></label>
+                <label class="campo"><span>Novo IP *</span><input id="sub-ip" required inputmode="decimal"></label>
+                <label class="campo"><span>Novo nº de série *</span><input id="sub-serie" required></label>
+                <label class="campo"><span>Novo patrimônio</span><input id="sub-patrimonio"></label>
+                <label class="campo"><span>Pacote Office</span><select id="sub-office"><option>Não</option><option>Sim</option></select></label>
+                <label class="campo"><span>Agente Itom</span><select id="sub-itom"><option>Não</option><option>Sim</option></select></label>
+            </div>
+            <div class="modal-rodape">
+                <button type="button" class="btn btn-claro" data-fechar>Cancelar</button>
+                <button type="submit" class="btn btn-azul"><svg class="ic"><use href="#i-trocar"/></svg> Confirmar substituição</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL: EDITAR -->
+<div class="modal" id="modal-editar" role="dialog" aria-modal="true" aria-labelledby="titulo-editar" hidden>
+    <div class="modal-caixa">
+        <div class="modal-topo">
+            <h3 id="titulo-editar"><svg class="ic"><use href="#i-editar"/></svg> Editar equipamento</h3>
+            <button class="btn-icone" data-fechar aria-label="Fechar"><svg class="ic"><use href="#i-fechar"/></svg></button>
+        </div>
+        <form id="form-editar">
+            <input type="hidden" id="editar-id">
+            <div class="grade-form">
+                <label class="campo"><span>Hostname *</span><input id="editar-hostname" required></label>
+                <label class="campo"><span>Patrimônio</span><input id="editar-patrimonio"></label>
+                <label class="campo"><span>Nº de série *</span><input id="editar-serie" required></label>
+                <label class="campo"><span>Andar *</span><input id="editar-andar" required list="sugestoes-andares"></label>
+                <label class="campo"><span>Local / sala *</span><input id="editar-local" required list="sugestoes-locais"></label>
+                <label class="campo"><span>IP</span><input id="editar-ip" inputmode="decimal"></label>
+                <label class="campo"><span>Coordenador(a)</span><input id="editar-coordenador"></label>
+                <label class="campo"><span>Pacote Office</span><select id="editar-office"><option>Não</option><option>Sim</option></select></label>
+                <label class="campo"><span>Agente Itom</span><select id="editar-itom"><option>Não</option><option>Sim</option></select></label>
+            </div>
+            <div class="modal-rodape">
+                <button type="button" class="btn btn-claro" data-fechar>Cancelar</button>
+                <button type="submit" class="btn btn-primario"><svg class="ic"><use href="#i-ok"/></svg> Salvar alterações</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL: CONFIRMAR -->
+<div class="modal" id="modal-confirmar" role="alertdialog" aria-modal="true" aria-labelledby="titulo-confirmar" hidden>
+    <div class="modal-caixa modal-pequeno">
+        <div class="modal-topo">
+            <h3 id="titulo-confirmar"><svg class="ic"><use href="#i-alerta"/></svg> <span id="confirmar-titulo">Confirmar</span></h3>
+        </div>
+        <p id="confirmar-texto" class="confirmar-texto"></p>
+        <div class="modal-rodape">
+            <button type="button" class="btn btn-claro" id="confirmar-nao">Cancelar</button>
+            <button type="button" class="btn btn-perigo" id="confirmar-sim">Confirmar</button>
+        </div>
+    </div>
+</div>
+
+<datalist id="sugestoes-andares"></datalist>
+<datalist id="sugestoes-locais"></datalist>
+
+<div id="avisos" class="avisos" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="script.js?v=30"></script>
+</body>
+</html>
