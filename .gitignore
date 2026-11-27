@@ -1,0 +1,8 @@
+# Dados reais do hospital: nunca versionar
+config.js
+*.env
+*.csv
+*.xlsx
+# Sistema
+.DS_Store
+Thumbs.db
